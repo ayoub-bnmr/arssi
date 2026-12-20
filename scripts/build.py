@@ -154,8 +154,9 @@ def render(meta, body, pages):
     checked = meta.get("checked", "")
     date = meta.get("date", "")
 
+    navlist = c.get("nav_" + meta["nav"], c["nav"]) if meta.get("nav") else c["nav"]
     nav = "".join(
-        f'<a href="{base}/{n["slug"]}/">{esc(n["label"])}</a>' for n in c["nav"]
+        f'<a href="{base}/{n["slug"]}/">{esc(n["label"])}</a>' for n in navlist
     )
     crumbs = [{"@type": "ListItem", "position": 1, "name": (meta.get('label_home') or c.get('label_home','Home')), "item": base + "/"}]
     if meta.get("section"):

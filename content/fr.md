@@ -5,6 +5,7 @@ slug: fr
 layout: page
 lang: fr
 dir: ltr
+nav: fr
 label_home: Accueil
 label_updated: Mis à jour le
 date: 2026-12-20
