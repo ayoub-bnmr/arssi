@@ -44,8 +44,7 @@ Network status: Adsterra (removed, its creatives could not be filtered), Hilltop
 
 ## Unfinished, and what to do next
 
-- French covers two pages (home, budget). The caftan, henna, negafa, trousseau and planning pages are Arabic only.
-- No English at all, although the brief asks for English for the diaspora.
+- Arabic now covers eleven pages. French covers two (home, budget). No English at all, although the brief asks for English for the diaspora.
 - No market prices are published on purpose. Do not add them without a dated source.
 
 ## How this site is built and deployed
