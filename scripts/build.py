@@ -273,6 +273,26 @@ def faq_entities(body):
     return ents
 
 
+
+# --- Ad slots -----------------------------------------------------------------
+# The containers exist on every page from today, but they are empty and hidden
+# until a network is approved. When one is, add class="ads-on" to <body> in the
+# template below and the slots become visible with their height already reserved,
+# so nothing jumps when a creative loads. Wirdi deliberately has no slots at all:
+# its privacy page promises the site carries no advertising, permanently.
+def inject_ad_slots(html):
+    top = '<div class="ad-slot ad-slot-top" data-slot="top" aria-hidden="true"></div>'
+    mid = '<div class="ad-slot ad-slot-mid" data-slot="mid" aria-hidden="true"></div>'
+    bot = '<div class="ad-slot ad-slot-bottom" data-slot="bottom" aria-hidden="true"></div>'
+    html = html.replace('<main id="main" class="wrap">', '<main id="main" class="wrap">' + top, 1)
+    ends = [m.end() for m in re.finditer(r"</h2>", html)]
+    if len(ends) >= 2:
+        i = ends[1]
+        html = html[:i] + mid + html[i:]
+    html = html.replace('<footer class="site">', bot + '<footer class="site">', 1)
+    return html
+
+
 def main():
     pages = []
     for fn in sorted(os.listdir(CONTENT)):
@@ -285,7 +305,7 @@ def main():
     for meta in pages:
         outdir = OUT if meta["slug"] == "index" else os.path.join(OUT, meta["slug"])
         os.makedirs(outdir, exist_ok=True)
-        htmlout = render(meta, meta["_body"], pages)
+        htmlout = inject_ad_slots(render(meta, meta["_body"], pages))
         with open(os.path.join(outdir, "index.html"), "w", encoding="utf-8") as f:
             f.write(htmlout)
 
