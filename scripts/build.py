@@ -127,6 +127,15 @@ def parse(path):
     return meta, body.strip()
 
 
+def rebase(h, base):
+    """Rewrite root-absolute href/src in content to the site's base path.
+
+    The sites are served from a subpath on GitHub Pages (/<repo>/), so a link
+    written as /recipes/ would resolve against the account root and 404.
+    """
+    return re.sub(r'(href|src)="/(?!/)', lambda m: '%s="%s/' % (m.group(1), base), h)
+
+
 def url_for(meta):
     base = CONFIG["base_url"].rstrip("/")
     if meta["slug"] == "index":
@@ -249,7 +258,7 @@ def render(meta, body, pages):
 {printbtn}
 <h1>{esc(title)}</h1>
 <p class="meta">{f'<time datetime="{date}">' + (meta.get('label_updated') or c.get('label_updated','Updated')) + f' {date}</time>' if date else ''}{(c.get('label_checked_sep',' · Prices and details checked ') + checked) if checked else ''}</p>
-{md(body)}
+{rebase(md(body), base)}
 </article>
 {related}
 </main>
@@ -359,6 +368,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     n404 = CONFIG.get("notfound")
     if n404:
+        n404 = rebase(n404, CONFIG["base_url"].rstrip("/"))
         open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(n404)
     print(f"built {len(pages)} pages -> {OUT}")
 
