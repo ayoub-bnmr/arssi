@@ -10,7 +10,7 @@
   "label_home": "الرئيسية",
   "label_updated": "آخر تحديث",
   "label_checked_sep": " · ",
-  "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://acscdn.com https://*.adcash.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
+  "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
   "nav": [
     {
       "slug": "budget",
