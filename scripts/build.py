@@ -263,7 +263,7 @@ def render(meta, body, pages):
 {related}
 </main>
 <footer class="site"><div class="wrap">
-<p>{esc(c['name'])} is an independent guide by {esc(c['publisher'])}. Prices are checked monthly; confirm with the operator before you pay.</p>
+<p>{esc(c['name'])} is an independent guide by {esc(c['publisher'])}.{(' ' + c['footer_note']) if c.get('footer_note') else ''}</p>
 <p><a href="{base}/about/">About</a> · <a href="{base}/privacy/">Privacy</a> · <a href="{base}/contact/">Contact</a> · <a href="{base}/sitemap.xml">Sitemap</a></p>
 <p class="small">© {datetime.now(timezone.utc).year} {esc(c['publisher'])}. Written by us, in our own words. No article is copied from another site.</p>
 </div></footer>
