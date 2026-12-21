@@ -63,6 +63,9 @@
       for (var k = 0; k < kids.length; k++) {
         var kid = kids[k];
         if (kid.tagName === "SCRIPT") { continue; }
+        // A network container (its code is a <script>) renders in a cross-origin iframe
+        // the guard cannot read; leave it to the network rather than delete the slot.
+        if (kid.querySelector("script")) { continue; }
         var found = [];
         if (smallestBad(kid, found)) {
           for (var f = 0; f < found.length; f++) {
