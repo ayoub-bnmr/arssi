@@ -249,9 +249,7 @@ def render(meta, body, pages):
 {printbtn}
 <h1>{esc(title)}</h1>
 <p class="meta">{f'<time datetime="{date}">' + (meta.get('label_updated') or c.get('label_updated','Updated')) + f' {date}</time>' if date else ''}{(c.get('label_checked_sep',' · Prices and details checked ') + checked) if checked else ''}</p>
-{ad_slot('top')}
 {md(body)}
-{ad_slot('bottom')}
 </article>
 {related}
 </main>
@@ -293,6 +291,8 @@ def ad_code(slot):
 
 def inject_ad_slots(html):
     """Show the three ad slots, each wrapped so the guard can police the network's tiles."""
+    if 'class="ad-slot' in html:
+        return html
     ads = CONFIG.get("ads") or {}
     if any((ads.get(k) or "").strip() for k in ("top", "mid", "bottom")):
         html = html.replace("<body>", '<body class="ads-on">', 1)
