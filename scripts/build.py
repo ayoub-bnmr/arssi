@@ -207,6 +207,8 @@ def render(meta, body, pages):
     gc_tag = ('<script data-goatcounter="%s" async src="//gc.zgo.at/count.js"></script>' % c["goatcounter"]) if c.get("goatcounter") else ""
     printbtn = '<button class="printbtn" onclick="window.print()">Print this page</button>' if meta.get("print") == "yes" else ""
 
+    ads_on = any((c.get("ads", {}).get(k) or "").strip() for k in ("top","mid","bottom"))
+    ads_lib_tag = (c.get("ads_lib") or "") if ads_on else ""
     return f"""<!doctype html>
 <html lang="{lang}" dir="{meta.get('dir') or c.get('dir', 'ltr')}">
 <head>
@@ -231,6 +233,7 @@ def render(meta, body, pages):
 <link rel="stylesheet" href="{base}/assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="{esc(c['name'])}" href="{base}/feed.xml">
 {gc_tag}
+{ads_lib_tag}
 <script src="{base}/assets/ad-guard.js" defer></script>
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)}
 </head>
@@ -280,16 +283,32 @@ def faq_entities(body):
 # template below and the slots become visible with their height already reserved,
 # so nothing jumps when a creative loads. Wirdi deliberately has no slots at all:
 # its privacy page promises the site carries no advertising, permanently.
+def ad_code(slot):
+    """Network code for a slot from site.json ads, wrapped so the guard can police it."""
+    code = (site.get("ads") or {}).get(slot) or ""
+    if not code.strip():
+        return ""
+    return code
+
+
 def inject_ad_slots(html):
-    top = '<div class="ad-slot ad-slot-top" data-slot="top" aria-hidden="true"></div>'
-    mid = '<div class="ad-slot ad-slot-mid" data-slot="mid" aria-hidden="true"></div>'
-    bot = '<div class="ad-slot ad-slot-bottom" data-slot="bottom" aria-hidden="true"></div>'
-    html = html.replace('<main id="main" class="wrap">', '<main id="main" class="wrap">' + top, 1)
+    """Show the three ad slots, each wrapped so the guard can police the network's tiles."""
+    ads = CONFIG.get("ads") or {}
+    if any((ads.get(k) or "").strip() for k in ("top", "mid", "bottom")):
+        html = html.replace("<body>", '<body class="ads-on">', 1)
+
+    def box(cls, name):
+        return ('<div class="ad-slot %s" data-slot="%s">%s</div>'
+                % (cls, name, ad_slot(name)))
+
+    html = html.replace('<main id="main" class="wrap">',
+                        '<main id="main" class="wrap">' + box("ad-slot-top", "top"), 1)
     ends = [m.end() for m in re.finditer(r"</h2>", html)]
     if len(ends) >= 2:
         i = ends[1]
-        html = html[:i] + mid + html[i:]
-    html = html.replace('<footer class="site">', bot + '<footer class="site">', 1)
+        html = html[:i] + box("ad-slot-mid", "mid") + html[i:]
+    html = html.replace('<footer class="site">',
+                        box("ad-slot-bottom", "bottom") + '<footer class="site">', 1)
     return html
 
 
