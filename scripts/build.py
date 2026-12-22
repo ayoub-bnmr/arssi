@@ -330,6 +330,11 @@ def main():
         meta["_body"] = body
         pages.append(meta)
 
+    # Only publish what is due: articles dated in the future stay queued.
+    _today = date.today().isoformat()
+    pages = [p for p in pages
+             if p.get("layout") != "article" or (p.get("date") or "") <= _today]
+
     for meta in pages:
         outdir = OUT if meta["slug"] == "index" else os.path.join(OUT, meta["slug"])
         os.makedirs(outdir, exist_ok=True)
