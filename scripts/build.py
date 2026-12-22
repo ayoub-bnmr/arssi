@@ -330,10 +330,26 @@ def main():
         meta["_body"] = body
         pages.append(meta)
 
-    # Only publish what is due: articles dated in the future stay queued.
-    _today = date.today().isoformat()
-    pages = [p for p in pages
-             if p.get("layout") != "article" or (p.get("date") or "") <= _today]
+    # Only publish what is due: an article carries a date and an optional time
+    # (HH:MM, site timezone = UTC). Anything later than now stays queued.
+    _now = datetime.now(timezone.utc)
+    _today = _now.date().isoformat()
+    _now_hm = _now.strftime("%H:%M")
+
+    def _due(p):
+        if p.get("layout") != "article":
+            return True
+        d = (p.get("date") or "")[:10]
+        if not d:
+            return True
+        if d < _today:
+            return True
+        if d > _today:
+            return False
+        t = (p.get("time") or "00:00")[:5]
+        return t <= _now_hm
+
+    pages = [p for p in pages if _due(p)]
     # Remove pages that are no longer due (a queued post that was built early).
     _due = {p["slug"] for p in pages}
     for _p in [p for p in pages]:
