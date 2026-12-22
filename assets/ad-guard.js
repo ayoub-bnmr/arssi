@@ -66,6 +66,9 @@
         // A network container (its code is a <script>) renders in a cross-origin iframe
         // the guard cannot read; leave it to the network rather than delete the slot.
         if (kid.querySelector("script")) { continue; }
+        // Never judge an iframe: a network creative is cross-origin, so its text is
+        // unreadable here and removing it would delete every ad that fills.
+        if (kid.tagName === "IFRAME" || kid.querySelector("iframe")) { continue; }
         var found = [];
         if (smallestBad(kid, found)) {
           for (var f = 0; f < found.length; f++) {
