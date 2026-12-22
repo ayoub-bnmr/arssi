@@ -5,8 +5,8 @@ slug: diyaafa-al-urs
 layout: article
 lang: ar
 dir: rtl
-date: 2026-12-22
-updated: 2026-12-22
+date: 2026-12-23
+updated: 2026-12-23
 priority: 0.7
 changefreq: monthly
 ---
