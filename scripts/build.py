@@ -334,6 +334,21 @@ def main():
     _today = date.today().isoformat()
     pages = [p for p in pages
              if p.get("layout") != "article" or (p.get("date") or "") <= _today]
+    # Remove pages that are no longer due (a queued post that was built early).
+    _due = {p["slug"] for p in pages}
+    for _p in [p for p in pages]:
+        pass
+    for _fn in sorted(os.listdir(CONTENT)):
+        if not _fn.endswith(".md"):
+            continue
+        _meta, _ = parse(os.path.join(CONTENT, _fn))
+        _slug = _meta.get("slug")
+        if _slug and _slug not in _due:
+            _d = os.path.join(OUT, _slug)
+            if os.path.isdir(_d) and _slug not in ("", "index"):
+                import shutil
+                shutil.rmtree(_d)
+                print("removed queued page", _slug)
 
     for meta in pages:
         outdir = OUT if meta["slug"] == "index" else os.path.join(OUT, meta["slug"])
