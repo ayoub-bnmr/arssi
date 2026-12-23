@@ -1,47 +1,60 @@
 /* Client-side ad guard for the Ayoub Bnmr sites.
-   Removes individual native-banner tiles whose text or links look like software/APK
-   install offers, fake system or browser notifications, live-streaming and piracy,
-   betting or adult inventory. It removes the smallest matching block, so one bad
-   tile never takes the whole banner with it. Fails open: any error leaves the ad alone. */
+   Policy (project owner's rule): remove only haram inventory (casino, betting, adult,
+   dating, alcohol) and piracy. Everything else stays, including app-install banners:
+   those are allowed and counted, never pulled, so the daily review has a real number.
+   It removes the smallest matching block, so one bad tile never takes the whole banner.
+   It never judges a cross-origin iframe or an empty container: nothing readable there,
+   and removing them would delete inventory that is about to fill. Fails open. */
 (function () {
   "use strict";
-  var BLOCK = ["apk","download","install","notification","virus","your phone is","your device",
-    "free movie","watch free","watch live","watch now","watch online","free stream","streaming",
-    "torrent","casino","betting","poker","jackpot","lottery","free spin","spin to","slots",
-    "porn","xxx","adult","nude","sexy","selfie","dating","singles","hot girls","hookup",
-    "her message","open her","click to see","meet women","lonely","tonight","thriller","hd film",
-    "free hd","full movie"];
-  // A tile is only kept when it also looks like a normal product or service ad.
-  var ALLOW = ["hotel","travel","flight","tour","trip","book","course","learn","study","school",
-    "shop","store","deal","discount","offer","price","compare","save","insurance","bank","phone",
-    "laptop","software","app ","tools","business","market","delivery","furniture","home","kitchen",
-    "fashion","clothes","shoes","beauty","health","fitness","garden","car ","energy","solar"];
+  var BLOCK = [
+    // gambling and betting
+    "casino", "betting", "bet ", "poker", "jackpot", "lottery", "free spin", "spin to",
+    "slots", "slot machine", "roulette", "bookmaker", "odds ",
+    // adult and dating
+    "porn", "xxx", "adult", "nude", "naked", "sexy", "escort", "dating", "singles",
+    "hot girls", "hookup", "her message", "open her", "meet women", "lonely tonight",
+    // alcohol and tobacco
+    "alcohol", "beer", "wine", "whisky", "whiskey", "vodka", "champagne", "liquor",
+    "cigarette", "vape", "tobacco",
+    // piracy
+    "torrent", "free movie", "full movie", "watch free", "free stream", "free hd movie",
+    "download movie", "hd film"
+  ];
+  // Allowed but counted: app-install and system-alert style banners.
+  var APPINSTALL = ["apk", "install", "download", "your phone is", "your device",
+    "notification", "virus", "cleaner", "booster", "battery saver"];
 
-  function textBad(el) {
+  function text(el) {
     var t = (el.innerText || "").toLowerCase();
-    if (!t) { return false; }
-    if (t.length > 2000) { t = t.slice(0, 2000); }
-    for (var i = 0; i < BLOCK.length; i++) {
-      if (t.indexOf(BLOCK[i]) > -1) { return true; }
+    return t.length > 2000 ? t.slice(0, 2000) : t;
+  }
+  function has(list, t) {
+    for (var i = 0; i < list.length; i++) {
+      if (t.indexOf(list[i]) > -1) { return true; }
     }
     return false;
   }
-
-  function allowOk(el) {
-    var t = (el.innerText || "").toLowerCase();
-    for (var i = 0; i < ALLOW.length; i++) {
-      if (t.indexOf(ALLOW[i]) > -1) { return true; }
-    }
-    return false;
-  }
-
   function linkBad(el) {
     var links = el.querySelectorAll("a[href]");
     for (var j = 0; j < links.length; j++) {
       var h = (links[j].getAttribute("href") || "").toLowerCase();
-      if (h.indexOf(".apk") > -1 || h.indexOf(".exe") > -1 || h.indexOf(".dmg") > -1) { return true; }
+      if (h.indexOf(".exe") > -1 || h.indexOf(".dmg") > -1) { return true; }
     }
     return false;
+  }
+
+  var counted = false;
+  function countAppInstall() {
+    if (counted) { return; }
+    counted = true;
+    try {
+      var tag = document.querySelector("script[data-goatcounter]");
+      if (!tag) { return; }
+      var url = tag.getAttribute("data-goatcounter") + "?p=" +
+        encodeURIComponent(location.pathname + "?ad=app-install") + "&e=1";
+      fetch(url, { mode: "no-cors", keepalive: true });
+    } catch (e) {}
   }
 
   function smallestBad(el, out) {
@@ -49,9 +62,9 @@
     for (var i = 0; i < kids.length; i++) {
       if (smallestBad(kids[i], out)) { matchedChild = true; }
     }
-    if (!matchedChild && (textBad(el) || linkBad(el) || !allowOk(el))) {
-      out.push(el);
-      return true;
+    if (!matchedChild) {
+      var t = text(el);
+      if (t && (has(BLOCK, t) || linkBad(el))) { out.push(el); return true; }
     }
     return matchedChild;
   }
@@ -63,12 +76,9 @@
       for (var k = 0; k < kids.length; k++) {
         var kid = kids[k];
         if (kid.tagName === "SCRIPT") { continue; }
-        // A network container (its code is a <script>) renders in a cross-origin iframe
-        // the guard cannot read; leave it to the network rather than delete the slot.
-        if (kid.querySelector("script")) { continue; }
-        // Never judge an iframe: a network creative is cross-origin, so its text is
-        // unreadable here and removing it would delete every ad that fills.
         if (kid.tagName === "IFRAME" || kid.querySelector("iframe")) { continue; }
+        if (!kid.innerText.trim() && !kid.querySelector("a") && !kid.querySelector("img")) { continue; }
+        if (has(APPINSTALL, text(kid))) { countAppInstall(); }
         var found = [];
         if (smallestBad(kid, found)) {
           for (var f = 0; f < found.length; f++) {
