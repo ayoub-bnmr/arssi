@@ -17,6 +17,14 @@ OUT = ROOT
 CONFIG = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
 
 
+def script_ver(rel):
+    """Cache-busting hash for a site asset."""
+    import hashlib
+    p = os.path.join(str(ROOT), rel)
+    if not os.path.exists(p):
+        return "0"
+    return hashlib.md5(open(p, "rb").read()).hexdigest()[:8]
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -244,6 +252,7 @@ def render(meta, body, pages):
 {gc_tag}
 {ads_lib_tag}
 <script src="{base}/assets/ad-guard.js?v=1ba9bd1a" defer></script>
+{('<script src="' + base + '/' + meta["script"].lstrip("/") + '?v=' + script_ver(meta["script"]) + '" defer></script>') if meta.get("script") else ""}
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)}
 </head>
 <body>

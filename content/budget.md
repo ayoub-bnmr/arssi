@@ -10,8 +10,52 @@ updated: 2026-12-22
 priority: 0.9
 changefreq: monthly
 print: yes
+script: assets/budget.js
 ---
 <p class="lead">لا يوجد رقم رسمي واحد لكلفة العرس المغربي، ومن يعطيك رقما واحدا يخمن. ما يوجد هو مدى لكل بند، وطريقة تحسب بها حالتك: اكتب المدخول السنوي، حدد سقفا للعرس كنسبة منه، ثم وزع السقف على البنود قبل أن تزور قاعة أو حانة. هذه الصفحة تعطي المدى الحقيقي لكل بند من مصادر منشورة، والطريقة، والأخطاء التي تجعل الميزانية تتضاعف.</p>
+
+<style>
+.b-calc{border:1px solid #d8cfc2;border-radius:10px;padding:14px 16px;margin:22px 0;background:#fbf8f3}
+.b-calc h2{margin-top:0}
+.b-calc label{display:block;font-size:.92em;margin:8px 0 3px}
+.b-calc input[type=number]{width:100%;max-width:220px;padding:7px 9px;border:1px solid #c9c0b3;border-radius:6px;font:inherit}
+.b-calc table{width:100%;border-collapse:collapse;margin-top:10px}
+.b-calc td{padding:5px 4px;border-bottom:1px solid #e7dfd3}
+.b-calc td:last-child{width:44%}
+.b-calc #b-out{margin-top:12px;padding-top:10px;border-top:1px solid #e0d7c9}
+.b-calc .b-total{font-size:1.05em}
+.b-calc .b-over{color:#a3231b;font-weight:600}
+.b-calc .b-left{color:#20613a;font-weight:600}
+.b-calc button{margin-top:10px;padding:7px 14px;border:1px solid #c9c0b3;border-radius:6px;background:#fff;font:inherit;cursor:pointer}
+.b-calc .b-note{font-size:.86em;color:#6b6257;margin-top:6px}
+</style>
+<div class="b-calc" id="b-calc">
+<h2>احسب ميزانيتك أنت</h2>
+<p>لا نضع أرقاما جاهزة: كل رقم هنا يأتي من عروضك أنت. اكتب السقف وعدد المدعوين، ثم املأ ما توصلت به من أثمنة. الحساب يبقى في متصفحك ولا يُرسل إلى أي جهة.</p>
+<label for="b-cap">سقف الميزانية (درهم)</label>
+<input type="number" id="b-cap" inputmode="numeric" min="0" step="100" placeholder="مثال: 150000">
+<label for="b-guests">عدد المدعوين</label>
+<input type="number" id="b-guests" inputmode="numeric" min="0" step="1" placeholder="مثال: 150">
+<label for="b-pp">ثمن الفرد عند الطباخ (درهم)</label>
+<input type="number" id="b-pp" inputmode="numeric" min="0" step="10" placeholder="من عرض الطباخ">
+<table>
+<tbody>
+<tr><td><label id="l-hall" for="b-hall">القاعة</label></td><td><input type="number" id="b-hall" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-caterer" for="b-caterer">الطباخ (يُحسب تلقائيا، ويمكن تعديله)</label></td><td><input type="number" id="b-caterer" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-negafa" for="b-negafa">النكاف</label></td><td><input type="number" id="b-negafa" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-band" for="b-band">الفرقة أو الـDJ</label></td><td><input type="number" id="b-band" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-photo" for="b-photo">التصوير والفيديو</label></td><td><input type="number" id="b-photo" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-henna" for="b-henna">ليلة الحناء</label></td><td><input type="number" id="b-henna" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-dress" for="b-dress">اللباس والزينة</label></td><td><input type="number" id="b-dress" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-transport" for="b-transport">النقل والضيافة</label></td><td><input type="number" id="b-transport" inputmode="numeric" min="0" step="100"></td></tr>
+<tr><td><label id="l-other" for="b-other">بنود أخرى</label></td><td><input type="number" id="b-other" inputmode="numeric" min="0" step="100"></td></tr>
+</tbody>
+</table>
+<div id="b-out" aria-live="polite"></div>
+<button type="button" id="b-reset">مسح الأرقام</button>
+<p class="b-note">الحساب يبقى محفوظا في متصفحك إلى أن تمسحه. لا نجمع أي رقم.</p>
+</div>
+
 
 <h2>لماذا لا يوجد رقم واحد</h2>
 <p>سوق الأعراس في المغرب كبير، لكن لا يوجد إحصاء رسمي موحد له. لا جامعة ولا مرصد ولا تقرير عمومي يحصي رقم معاملات الطباخين والنكافات والفرق الموسيقية وقاعات الحفلات. ما ينشر هو تقديرات، وأغلبها مبني على افتراضات معلنة.</p>
