@@ -370,6 +370,19 @@ def main():
         outdir = OUT if meta["slug"] == "index" else os.path.join(OUT, meta["slug"])
         os.makedirs(outdir, exist_ok=True)
         htmlout = inject_ad_slots(render(meta, meta["_body"], pages))
+        if meta.get("slug") == "index":
+            _arts = sorted([p for p in pages if p.get("layout") == "article"],
+                           key=lambda p: p.get("date", ""), reverse=True)
+            if _arts:
+                _lg = (meta.get("lang") or CONFIG.get("default_lang") or "ar")[:2]
+                _lab = {"ar": "كل المقالات", "fr": "Tous les articles",
+                        "es": "Todos los artículos"}.get(_lg, "All articles")
+                _li = "".join('<li><a href="%s">%s</a></li>' % (url_for(p), esc(p["title"]))
+                              for p in _arts)
+                htmlout = htmlout.replace(
+                    "</article>",
+                    '<section class="all-articles"><h2>%s</h2><ul>%s</ul></section></article>'
+                    % (_lab, _li), 1)
         with open(os.path.join(outdir, "index.html"), "w", encoding="utf-8") as f:
             f.write(htmlout)
 
