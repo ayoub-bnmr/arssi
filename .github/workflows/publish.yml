@@ -35,3 +35,5 @@ jobs:
           else
             echo "No changes"
           fi
+      - name: Ping IndexNow
+        run: python3 scripts/indexnow.py || true
