@@ -1,66 +1,68 @@
 {
- "name": "Arssi",
- "tagline": "Préparer un mariage marocain sans se ruiner : budget réel, planning, caftan et henna, avec les prix et leur date.",
- "base_url": "https://ayoub-bnmr.github.io/arssi",
- "default_lang": "ar",
- "dir": "rtl",
- "publisher": "Ayoub Bnmr",
- "goatcounter": "https://arssi.goatcounter.com/count",
- "default_image": "assets/share.jpg",
- "label_home": "الرئيسية",
- "label_updated": "آخر تحديث",
- "label_checked_sep": " · ",
- "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.adsterra.com https://*.highperformanceformat.com https://*.bauval.org https://bauval.org https://gc.zgo.at https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
- "nav": [
-  {
-   "slug": "budget",
-   "label": "الميزانية"
+  "name": "Arssi",
+  "tagline": "Préparer un mariage marocain sans se ruiner : budget réel, planning, caftan et henna, avec les prix et leur date.",
+  "base_url": "https://ayoub-bnmr.github.io/arssi",
+  "default_lang": "ar",
+  "dir": "rtl",
+  "publisher": "Ayoub Bnmr",
+  "goatcounter": "https://arssi.goatcounter.com/count",
+  "default_image": "assets/share.jpg",
+  "label_home": "الرئيسية",
+  "label_updated": "آخر تحديث",
+  "label_checked_sep": " · ",
+  "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.adsterra.com https://*.highperformanceformat.com https://*.bauval.org https://bauval.org https://gc.zgo.at https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
+  "nav": [
+    {
+      "slug": "budget",
+      "label": "الميزانية"
+    },
+    {
+      "slug": "planning",
+      "label": "البرنامج"
+    },
+    {
+      "slug": "caftan",
+      "label": "القفطان"
+    },
+    {
+      "slug": "henna",
+      "label": "الحناء"
+    },
+    {
+      "slug": "fr",
+      "label": "Français"
+    }
+  ],
+  "ads": {
+    "top": "",
+    "mid": "",
+    "bottom": "<div>\n    <script type=\"text/javascript\">\n        aclib.runBanner({\n            zoneId: '12583510',\n        });\n    </script>\n</div>"
   },
-  {
-   "slug": "planning",
-   "label": "البرنامج"
-  },
-  {
-   "slug": "caftan",
-   "label": "القفطان"
-  },
-  {
-   "slug": "henna",
-   "label": "الحناء"
-  },
-  {
-   "slug": "fr",
-   "label": "Français"
-  }
- ],
- "ads": {
-  "top": "",
-  "mid": "",
-  "bottom": "<div>\n    <script type=\"text/javascript\">\n        aclib.runBanner({\n            zoneId: '12583510',\n        });\n    </script>\n</div>"
- },
- "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
- "nav_fr": [
-  {
-   "slug": "fr/budget",
-   "label": "Budget"
-  },
-  {
-   "slug": "planning",
-   "label": "Planning"
-  },
-  {
-   "slug": "caftan",
-   "label": "Caftan"
-  },
-  {
-   "slug": "henna",
-   "label": "Henné"
-  },
-  {
-   "slug": "",
-   "label": "العربية"
-  }
- ],
- "ads_lib": "<script id=\"aclib\" type=\"text/javascript\" src=\"//acscdn.com/script/aclib.js\"></script>",
- "footer_note": "No supplier is named for money, and no dirham price is published without a dated check."
+  "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
+  "nav_fr": [
+    {
+      "slug": "fr/budget",
+      "label": "Budget"
+    },
+    {
+      "slug": "planning",
+      "label": "Planning"
+    },
+    {
+      "slug": "caftan",
+      "label": "Caftan"
+    },
+    {
+      "slug": "henna",
+      "label": "Henné"
+    },
+    {
+      "slug": "",
+      "label": "العربية"
+    }
+  ],
+  "ads_lib": "<script id=\"aclib\" type=\"text/javascript\" src=\"//acscdn.com/script/aclib.js\"></script>",
+  "footer_note": "No supplier is named for money, and no dirham price is published without a dated check.",
+  "daily_label": "مهمة اليوم",
+  "daily_label_fr": "La tâche du jour"
 }

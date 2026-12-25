@@ -78,3 +78,9 @@ body.ads-on .ad-slot-top { min-height: 90px; }
 body.ads-on .ad-slot-mid { min-height: 250px; }
 body.ads-on .ad-slot-bottom { min-height: 90px; }
 @media (max-width: 760px) { body.ads-on .ad-slot { min-height: 100px; max-width: 100%; } }
+
+/* daily date-picked block */
+.daily-pick{margin:2rem 0;padding:1rem 1.2rem;border:1px solid var(--line);border-inline-start:4px solid var(--accent, #8a4b2a);background:var(--paper-alt, #faf7f2)}
+.daily-pick h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;margin:.2rem 0 .5rem;color:var(--muted,#6b6b6b)}
+.daily-pick p{margin:.2rem 0}
+.daily-pick .small{font-size:.8rem;color:var(--muted,#6b6b6b)}
