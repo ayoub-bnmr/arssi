@@ -302,8 +302,8 @@ def render(meta, body, pages):
 {printbtn}
 <h1>{esc(title)}</h1>
 <p class="meta">{f'<time datetime="{date}">' + (meta.get('label_updated') or c.get('label_updated','Updated')) + f' {date}</time>' if date else ''}{(c.get('label_checked_sep',' · Prices and details checked ') + checked) if checked else ''}</p>
-{rebase(md(body), base)}
 {daily}
+{rebase(md(body), base)}
 </article>
 {related}
 </main>
