@@ -87,3 +87,5 @@ The account exists under ayoubtest07@gmail.com (Google SSO; the stored password 
 All three, or it does not go on his sites.
 
 **Until then:** the eight sites carry no ad code of any kind, the three ad slots per page stay `display:none`, and the work is content, indexing and the dated pages. The eight sites have zero visitors and that is the only number that matters for the next two weeks.
+
+- 2026-12-25: Adsterra units removed from all nine sites. Its creatives ("WHAT IS APK?", "The Dangers of Using Public Wi-Fi") imitated a system security warning. Do not re-enable until Adsterra confirms in writing that the Software/APK and Phone Security categories are blocked for the account and for every future ad unit. Adcash is untouched.

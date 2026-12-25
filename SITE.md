@@ -58,3 +58,5 @@ The privacy page names Adcash and what it collects. If the network, the zone or 
 - No alcohol, no gambling or betting, no adult content, no interest-based finance presented as an option, no medical claims.
 - No invented figures. Where a price or a number is not verified, the page gives the method and the questions instead. Every price carries the date it was checked.
 - Ads: Adcash only, in the three containers above. Any other network gets ad code only if it passes a twenty-load clean test (see `docs/ads-roadmap.md`). Nothing that imitates a download button or a system warning, ever.
+
+- 2026-12-25: Adsterra units removed from all nine sites. Its creatives ("WHAT IS APK?", "The Dangers of Using Public Wi-Fi") imitated a system security warning. Do not re-enable until Adsterra confirms in writing that the Software/APK and Phone Security categories are blocked for the account and for every future ad unit. Adcash is untouched.
