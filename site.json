@@ -34,9 +34,9 @@
   }
  ],
  "ads": {
-  "top": "<script async data-cfasync=\"false\" src=\"https://bauval.org/21/db9e5ebbe58d3a5bfac6bd0b5448fe94\"></script>",
-  "mid": "<script async data-cfasync=\"false\" src=\"https://bauval.org/21/db9e5ebbe58d3a5bfac6bd0b5448fe94\"></script>",
-  "bottom": "<script async data-cfasync=\"false\" src=\"https://bauval.org/21/db9e5ebbe58d3a5bfac6bd0b5448fe94\"></script>"
+  "top": "<script type=\"text/javascript\">\n  atOptions = { 'key' : 'ddde3016dc3adc570a036c7e71e20496', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };\n</script>\n<script type=\"text/javascript\" src=\"https://bauval.org/22/ddde3016dc3adc570a036c7e71e20496\"></script>",
+  "mid": "<script type=\"text/javascript\">\n  atOptions = { 'key' : '12f88a0e06facee5999c736a1d1bcb18', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };\n</script>\n<script type=\"text/javascript\" src=\"https://bauval.org/22/12f88a0e06facee5999c736a1d1bcb18\"></script>",
+  "bottom": "<script type=\"text/javascript\">\n  atOptions = { 'key' : '12f88a0e06facee5999c736a1d1bcb18', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };\n</script>\n<script type=\"text/javascript\" src=\"https://bauval.org/22/12f88a0e06facee5999c736a1d1bcb18\"></script>"
  },
  "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
  "nav_fr": [
