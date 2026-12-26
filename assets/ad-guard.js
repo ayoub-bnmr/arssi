@@ -1,7 +1,7 @@
 /* Client-side ad guard for the Ayoub Bnmr sites.
    Policy (project owner's rule): remove only haram inventory (casino, betting, adult,
-   dating, alcohol) and piracy. Everything else stays, including app-install banners:
-   those are allowed and counted, never pulled, so the daily review has a real number.
+   dating, alcohol) and piracy, and software/APK install inventory (owner's order,
+   26 December 2026): app-install banners are pulled too, never counted.
    It removes the smallest matching block, so one bad tile never takes the whole banner.
    It never judges a cross-origin iframe or an empty container: nothing readable there,
    and removing them would delete inventory that is about to fill. Fails open. */
@@ -19,11 +19,10 @@
     "cigarette", "vape", "tobacco",
     // piracy
     "torrent", "free movie", "full movie", "watch free", "free stream", "free hd movie",
-    "download movie", "hd film"
+    // software and APK installs (owner's order, 26 December 2026)
+    "apk", "install", "download", "your phone is", "your device",
+    "notification", "virus", "cleaner", "booster", "battery saver"
   ];
-  // Allowed but counted: app-install and system-alert style banners.
-  var APPINSTALL = ["apk", "install", "download", "your phone is", "your device",
-    "notification", "virus", "cleaner", "booster", "battery saver"];
 
   function text(el) {
     var t = (el.innerText || "").toLowerCase();
@@ -42,19 +41,6 @@
       if (h.indexOf(".exe") > -1 || h.indexOf(".dmg") > -1) { return true; }
     }
     return false;
-  }
-
-  var counted = false;
-  function countAppInstall() {
-    if (counted) { return; }
-    counted = true;
-    try {
-      var tag = document.querySelector("script[data-goatcounter]");
-      if (!tag) { return; }
-      var url = tag.getAttribute("data-goatcounter") + "?p=" +
-        encodeURIComponent(location.pathname + "?ad=app-install") + "&e=1";
-      fetch(url, { mode: "no-cors", keepalive: true });
-    } catch (e) {}
   }
 
   function smallestBad(el, out) {
@@ -78,7 +64,6 @@
         if (kid.tagName === "SCRIPT") { continue; }
         if (kid.tagName === "IFRAME" || kid.querySelector("iframe")) { continue; }
         if (!kid.innerText.trim() && !kid.querySelector("a") && !kid.querySelector("img")) { continue; }
-        if (has(APPINSTALL, text(kid))) { countAppInstall(); }
         var found = [];
         if (smallestBad(kid, found)) {
           for (var f = 0; f < found.length; f++) {
