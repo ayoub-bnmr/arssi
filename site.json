@@ -1,67 +1,69 @@
 {
-  "name": "Arssi",
-  "tagline": "Préparer un mariage marocain sans se ruiner : budget réel, planning, caftan et henna, avec les prix et leur date.",
-  "base_url": "https://ayoub-bnmr.github.io/arssi",
-  "default_lang": "ar",
-  "dir": "rtl",
-  "publisher": "Ayoub Bnmr",
-  "goatcounter": "https://arssi.goatcounter.com/count",
-  "default_image": "assets/share.jpg",
-  "label_home": "الرئيسية",
-  "label_updated": "آخر تحديث",
-  "label_checked_sep": " · ",
-  "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.adsterra.com https://*.topcreativeformat.com https://*.profitablecpmratenetwork.com https://*.highperformanceformat.com https://*.bauval.org https://bauval.org https://gc.zgo.at https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com https://*.popads.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
-  "nav": [
-    {
-      "slug": "budget",
-      "label": "الميزانية"
-    },
-    {
-      "slug": "planning",
-      "label": "البرنامج"
-    },
-    {
-      "slug": "caftan",
-      "label": "القفطان"
-    },
-    {
-      "slug": "henna",
-      "label": "الحناء"
-    },
-    {
-      "slug": "fr",
-      "label": "Français"
-    }
-  ],
-  "ads": {
-    "top": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061\"></script>\n<div id=\"container-60859f9eec4a3b94f187f1e2bfb1e061\"></div>"
+ "name": "Arssi",
+ "tagline": "Préparer un mariage marocain sans se ruiner : budget réel, planning, caftan et henna, avec les prix et leur date.",
+ "base_url": "https://ayoub-bnmr.github.io/arssi",
+ "default_lang": "ar",
+ "dir": "rtl",
+ "publisher": "Ayoub Bnmr",
+ "goatcounter": "https://arssi.goatcounter.com/count",
+ "default_image": "assets/share.jpg",
+ "label_home": "الرئيسية",
+ "label_updated": "آخر تحديث",
+ "label_checked_sep": " · ",
+ "csp": "default-src 'self'; script-src https://burdensome-border.com https://*.burdensome-border.com 'self' 'unsafe-inline' https://*.adsterra.com https://*.topcreativeformat.com https://*.profitablecpmratenetwork.com https://*.highperformanceformat.com https://*.bauval.org https://bauval.org https://gc.zgo.at https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com https://*.popads.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'",
+ "nav": [
+  {
+   "slug": "budget",
+   "label": "الميزانية"
   },
-  "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
-  "nav_fr": [
-    {
-      "slug": "fr/budget",
-      "label": "Budget"
-    },
-    {
-      "slug": "planning",
-      "label": "Planning"
-    },
-    {
-      "slug": "caftan",
-      "label": "Caftan"
-    },
-    {
-      "slug": "henna",
-      "label": "Henné"
-    },
-    {
-      "slug": "",
-      "label": "العربية"
-    }
-  ],
-  "ads_lib": "",
-  "footer_note": "No supplier is named for money, and no dirham price is published without a dated check.",
-  "daily_label": "مهمة اليوم",
-  "daily_label_fr": "La tâche du jour",
-  "popunder": "<script type=\"text/javascript\" data-cfasync=\"false\">\n/*<![CDATA[/* */\n(function(){var k=window,y=\"e26532f8a2e4f1ba7c7d998bd2d2590e\",i=[[\"siteId\",202-350-30+158+5332468],[\"minBid\",0],[\"popundersPerIP\",\"0\"],[\"delayBetween\",0],[\"default\",false],[\"defaultPerDay\",0],[\"topmostLayer\",\"auto\"]],g=[\"d3d3LmNkbjRhZHMuY29tL2JWTS9tc2hhNTEyLm1pbi5qcw==\",\"ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvZS9OaXIvY2pxdWVyeS5hdHdoby5taW4uY3Nz\"],e=-1,j,u,q=function(){clearTimeout(u);e++;if(g[e]&&!(1824449490000<(new Date).getTime()&&1<e)){j=k.document.createElement(\"script\");j.type=\"text/javascript\";j.async=!0;var d=k.document.getElementsByTagName(\"script\")[0];j.src=\"https://\"+atob(g[e]);j.crossOrigin=\"anonymous\";j.onerror=q;j.onload=function(){clearTimeout(u);k[y.slice(0,16)+y.slice(0,16)]||q()};u=setTimeout(q,5E3);d.parentNode.insertBefore(j,d)}};if(!k[y]){try{Object.freeze(k[y]=i)}catch(e){}q()}})();\n/*]]>/* */\n</script>"
+  {
+   "slug": "planning",
+   "label": "البرنامج"
+  },
+  {
+   "slug": "caftan",
+   "label": "القفطان"
+  },
+  {
+   "slug": "henna",
+   "label": "الحناء"
+  },
+  {
+   "slug": "fr",
+   "label": "Français"
+  }
+ ],
+ "ads": {
+  "top": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061\"></script>\n<div id=\"container-60859f9eec4a3b94f187f1e2bfb1e061\"></div>",
+  "mid": "<script>\n(function(jseury){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = jseury || {};\ns.src = \"\\/\\/burdensome-border.com\\/buXrVhsFd.GSlr0\\/YGWPcc\\/teWmL9huPZ\\/UzlbkJPaTUcG4\\/MMDTM_xMNOjnUqt_NLzbgCwBM\\/z\\/EO2iO\\/QO\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>",
+  "bottom": "<script>\n(function(tgup){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = tgup || {};\ns.src = \"\\/\\/burdensome-border.com\\/bhXyV\\/sVd.G\\/ln0oY\\/WOcn\\/deqmc9RupZ\\/UAlCkTPBTucl4YM\\/D_MPxROrDskStBNlzXgPwPMOzHEJ5nMYwx\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
+ },
+ "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
+ "nav_fr": [
+  {
+   "slug": "fr/budget",
+   "label": "Budget"
+  },
+  {
+   "slug": "planning",
+   "label": "Planning"
+  },
+  {
+   "slug": "caftan",
+   "label": "Caftan"
+  },
+  {
+   "slug": "henna",
+   "label": "Henné"
+  },
+  {
+   "slug": "",
+   "label": "العربية"
+  }
+ ],
+ "ads_lib": "",
+ "footer_note": "No supplier is named for money, and no dirham price is published without a dated check.",
+ "daily_label": "مهمة اليوم",
+ "daily_label_fr": "La tâche du jour",
+ "popunder": "<script type=\"text/javascript\" data-cfasync=\"false\">\n/*<![CDATA[/* */\n(function(){var k=window,y=\"e26532f8a2e4f1ba7c7d998bd2d2590e\",i=[[\"siteId\",202-350-30+158+5332468],[\"minBid\",0],[\"popundersPerIP\",\"0\"],[\"delayBetween\",0],[\"default\",false],[\"defaultPerDay\",0],[\"topmostLayer\",\"auto\"]],g=[\"d3d3LmNkbjRhZHMuY29tL2JWTS9tc2hhNTEyLm1pbi5qcw==\",\"ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvZS9OaXIvY2pxdWVyeS5hdHdoby5taW4uY3Nz\"],e=-1,j,u,q=function(){clearTimeout(u);e++;if(g[e]&&!(1824449490000<(new Date).getTime()&&1<e)){j=k.document.createElement(\"script\");j.type=\"text/javascript\";j.async=!0;var d=k.document.getElementsByTagName(\"script\")[0];j.src=\"https://\"+atob(g[e]);j.crossOrigin=\"anonymous\";j.onerror=q;j.onload=function(){clearTimeout(u);k[y.slice(0,16)+y.slice(0,16)]||q()};u=setTimeout(q,5E3);d.parentNode.insertBefore(j,d)}};if(!k[y]){try{Object.freeze(k[y]=i)}catch(e){}q()}})();\n/*]]>/* */\n</script>"
 }
