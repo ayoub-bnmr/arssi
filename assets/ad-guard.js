@@ -17,6 +17,12 @@
     // alcohol and tobacco
     "alcohol", "beer", "wine", "whisky", "whiskey", "vodka", "champagne", "liquor",
     "cigarette", "vape", "tobacco",
+    // haram in Arabic and French (owner's rule, 30 Dec 2026)
+    "قمار", "مراهن", "كازينو", "بوكر", "يانصيب", "روليت", "سلوتس", "مراهنة", "خمور", "خمر",
+    "كحول", "بيرة", "نبيذ", "ويسكي", "فودكا", "شامبانيا", "سجائر", "تبغ", "فيب", "مواعدة",
+    "تعارف", "للكبار", "إباحي", "اباحي", "عاري", "عارية", "مثير", "paris sportifs",
+    "pari sportif", "pariez", "misez", "alcool", "bière", "whisky", "vodka", "champagne",
+    "cigarette", "tabac", "rencontre", "célibataire", "porno", "adulte", "coquin",
     // piracy
     "torrent", "free movie", "full movie", "watch free", "free stream", "free hd movie",
     // software and APK installs (owner's order, 26 December 2026)
