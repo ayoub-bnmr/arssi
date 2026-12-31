@@ -32,6 +32,10 @@
 
   function text(el) {
     var t = (el.innerText || "").toLowerCase();
+    // Network creatives dodge word lists by swapping a letter for punctuation
+    // ("Live Football Games For !Free", "!stream now"). Fold every non-alphanumeric
+    // character to a space before matching so those variants still match.
+    t = t.replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").replace(/\s+/g, " ");
     return t.length > 2000 ? t.slice(0, 2000) : t;
   }
   function has(list, t) {
