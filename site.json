@@ -35,8 +35,8 @@
  ],
  "ads": {
   "top": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061\"></script>\n<div id=\"container-60859f9eec4a3b94f187f1e2bfb1e061\"></div>",
-  "mid": "<script>\n(function(jseury){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = jseury || {};\ns.src = \"\\/\\/burdensome-border.com\\/buXrVhsFd.GSlr0\\/YGWPcc\\/teWmL9huPZ\\/UzlbkJPaTUcG4\\/MMDTM_xMNOjnUqt_NLzbgCwBM\\/z\\/EO2iO\\/QO\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>",
-  "bottom": "<script>\n(function(tgup){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = tgup || {};\ns.src = \"\\/\\/burdensome-border.com\\/bhXyV\\/sVd.G\\/ln0oY\\/WOcn\\/deqmc9RupZ\\/UAlCkTPBTucl4YM\\/D_MPxROrDskStBNlzXgPwPMOzHEJ5nMYwx\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
+  "mid": "",
+  "bottom": ""
  },
  "notfound": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>الصفحة غير موجودة | عرسي</title><meta name=\"robots\" content=\"noindex\"><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><main class=\"wrap\"><h1>الصفحة غير موجودة</h1><p>عد إلى <a href=\"/\">الصفحة الرئيسية</a>.</p></main></body></html>",
  "nav_fr": [
